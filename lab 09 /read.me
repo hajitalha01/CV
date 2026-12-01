@@ -1,0 +1,147 @@
+# Lab 09 — GoogLeNet vs ResNet-18 for Plant Leaf Classification
+
+## Overview
+
+This lab implements and compares two convolutional neural network architectures, **GoogLeNet (Inception)** and **ResNet-18**, for multi-class plant leaf classification using a subset of the PlantVillage dataset.
+
+The experiment covers dataset preparation, architecture inspection, parameter analysis, transfer learning, model training, evaluation, confusion matrices, and error analysis.
+
+## Objectives
+
+- Understand the parallel Inception branches used in GoogLeNet.
+- Understand residual blocks and shortcut connections in ResNet-18.
+- Inspect feature-map dimensions at different network stages.
+- Calculate and compare model parameters.
+- Adapt pretrained CNNs for a 5-class plant leaf classification task.
+- Train and evaluate both models using transfer learning.
+- Compare accuracy, precision, recall, F1-score, and computational efficiency.
+- Analyze limitations when applying the models to real-world field images.
+
+## Dataset
+
+The experiment uses the **PlantVillage Dataset** available through Kaggle.
+
+Dataset source:
+
+https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset
+
+Five classes were selected:
+
+1. Apple — Apple Scab
+2. Apple — Black Rot
+3. Apple — Cedar Apple Rust
+4. Apple — Healthy
+5. Blueberry — Healthy
+
+### Dataset Split
+
+| Split | Images |
+|---|---:|
+| Train | 3,269 |
+| Validation | 699 |
+| Test | 705 |
+| **Total** | **4,673** |
+
+The dataset was divided approximately into **70% training, 15% validation, and 15% testing**.
+
+## Models
+
+### GoogLeNet
+
+GoogLeNet uses **Inception modules**, which process feature maps through multiple parallel branches with different convolutional operations. Their outputs are concatenated along the channel dimension.
+
+- Total parameters: **13,004,888**
+- Trainable parameters: **13,004,888**
+- Final classifier: **1024 → 5**
+- Classifier parameters: **5,125**
+
+### ResNet-18
+
+ResNet-18 uses **residual blocks and shortcut connections** to improve gradient flow and make deeper networks easier to optimize.
+
+- Total parameters: **11,689,512**
+- Trainable parameters: **11,689,512**
+- Final classifier: **512 → 5**
+- Classifier parameters: **2,565**
+
+## Training Configuration
+
+Both models were fine-tuned using the same general training setup:
+
+- Optimizer: **AdamW**
+- Learning rate: **0.0001**
+- Weight decay: **0.0001**
+- Epochs: **5**
+- Batch size: **32**
+- Input size: **224 × 224**
+- Loss function: **Cross-Entropy Loss**
+- Pretrained ImageNet weights: **Yes**
+
+Training augmentation included random resized cropping, horizontal flipping, and rotation. ImageNet normalization was applied to the inputs.
+
+## Results
+
+| Metric | GoogLeNet | ResNet-18 |
+|---|---:|---:|
+| Best Validation Accuracy | 100.00% | 100.00% |
+| Test Accuracy | **99.86%** | 99.57% |
+| Macro Precision | **99.79%** | 99.24% |
+| Macro Recall | **99.92%** | 99.37% |
+| Macro F1 | **99.85%** | 99.30% |
+| Parameters | 13.00M | **11.69M** |
+| Avg. Training Time/Epoch | 16.34s | **13.34s** |
+| Test Errors | **1** | 3 |
+
+## Confusion Matrix Findings
+
+GoogLeNet produced only one incorrect prediction:
+
+- `Apple___healthy` → `Apple___Black_rot`
+
+ResNet-18 produced three incorrect predictions, all involving `Apple___Apple_scab`:
+
+- `Apple___Apple_scab` → `Apple___Cedar_apple_rust`
+- `Apple___Apple_scab` → `Apple___healthy`
+- `Apple___Apple_scab` → `Apple___Black_rot`
+
+These errors suggest that visually similar leaf conditions can still be challenging for CNN classifiers.
+
+## Discussion
+
+GoogLeNet achieved slightly better classification performance on this dataset, with a test accuracy of **99.86%** and Macro F1-score of **99.85%**.
+
+ResNet-18 used fewer parameters and trained faster, making it a more computationally efficient alternative. However, its test accuracy and Macro F1-score were slightly lower than GoogLeNet.
+
+The extremely high results should be interpreted carefully because PlantVillage images are relatively controlled compared with real agricultural field conditions.
+
+## Real-World Limitations
+
+Performance may decrease when the models encounter:
+
+- Different lighting conditions
+- Shadows and complex backgrounds
+- Different cameras or image resolutions
+- Partially visible or damaged leaves
+- Different disease severity levels
+- Unseen plant diseases
+- Real-world domain shift
+
+The experiment also uses only five selected classes, so the results should not be generalized to all plant diseases.
+
+## Possible Improvements
+
+Future work could improve generalization by:
+
+- Using more diverse field images.
+- Adding more plant disease classes.
+- Applying stronger data augmentation.
+- Addressing class imbalance.
+- Fine-tuning the models using real field images.
+- Testing the models on an independent real-world dataset.
+- Using cross-validation for more robust evaluation.
+
+## Conclusion
+
+Both pretrained CNN models performed very well on the selected PlantVillage classes. **GoogLeNet achieved the best overall classification performance**, while **ResNet-18 provided faster training and fewer parameters**.
+
+The experiment demonstrates how transfer learning can effectively adapt pretrained CNN architectures to a multi-class plant leaf classification problem, while also highlighting the importance of testing models on diverse real-world images before practical deployment.
