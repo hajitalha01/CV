@@ -1,0 +1,159 @@
+# Plant Disease Classification Using CNN Architectures
+
+A Deep Learning project that implements, fine-tunes, and compares five pretrained Convolutional Neural Network (CNN) architectures for automated plant disease classification using the PlantVillage dataset.
+
+## Project Overview
+
+Plant diseases can significantly affect agricultural productivity. This project explores deep learning techniques to identify plant diseases from leaf images.
+
+Five pretrained CNN architectures are evaluated using transfer learning:
+
+- AlexNet
+- VGG-16
+- GoogLeNet (Inception v1)
+- ResNet-50
+- SENet-50 (Squeeze-and-Excitation ResNet-50)
+
+The objective is to compare their classification performance, model complexity, storage requirements, and inference speed.
+
+## Dataset
+
+**Dataset:** PlantVillage Dataset
+
+**Source:** [Kaggle - PlantVillage Dataset](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset)
+
+Selected dataset details:
+
+- Total images: 5,000
+- Number of classes: 10
+- Image size: 224 × 224 pixels
+- Training set: 3,500 images (70%)
+- Validation set: 750 images (15%)
+- Testing set: 750 images (15%)
+
+The selected classes include Apple Scab, Apple Black Rot, Apple Healthy, Blueberry Healthy, Corn Common Rust, Grape Black Rot, Peach Bacterial Spot, Potato Early Blight, Tomato Late Blight, and Tomato Healthy.
+
+## Technologies Used
+
+- Python
+- PyTorch
+- Torchvision
+- TIMM
+- NumPy
+- Pandas
+- Matplotlib
+- Scikit-learn
+- Kaggle Notebook
+- NVIDIA Tesla T4 GPU
+
+## Project Workflow
+
+1. Dataset loading and exploration.
+2. Selection of 10 plant disease classes.
+3. Stratified training, validation, and testing split.
+4. Image resizing and ImageNet normalization.
+5. Data augmentation using random cropping, horizontal flipping, and color jitter.
+6. Loading pretrained CNN architectures.
+7. Replacing final classification layers.
+8. Fine-tuning and model training.
+9. Evaluation using classification metrics.
+10. Confusion matrix generation.
+11. Model size and inference speed comparison.
+12. Grad-CAM explainability visualization.
+
+## Experimental Results
+
+The models were evaluated on the same 750-image test set.
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+|---|---:|---:|---:|---:|
+| AlexNet | 97.33% | 97.38% | 97.33% | 97.33% |
+| VGG-16 | 98.93% | 98.95% | 98.93% | 98.93% |
+| GoogLeNet | 86.13% | 86.37% | 86.13% | 85.49% |
+| ResNet-50 | **99.20%** | **99.21%** | **99.20%** | **99.20%** |
+| SENet-50 | 94.53% | 94.81% | 94.53% | 94.42% |
+
+### Model Complexity and Inference Speed
+
+| Model | Parameters | Size (MB) | Inference (ms/image) |
+|---|---:|---:|---:|
+| AlexNet | 57.04M | 217.61 | 0.880 |
+| VGG-16 | 134.30M | 512.33 | 8.817 |
+| GoogLeNet | 5.61M | 21.56 | 1.616 |
+| ResNet-50 | 23.53M | 90.05 | 3.843 |
+| SENet-50 | 26.06M | 99.74 | 4.207 |
+
+**Best Performing Model: ResNet-50**
+
+ResNet-50 achieved 99.20% test accuracy with a model size of 90.05 MB.
+
+AlexNet achieved the fastest measured inference time, while GoogLeNet had the smallest model size.
+
+## Grad-CAM Explainability
+
+Grad-CAM was implemented using ResNet-50 to visualize the image regions contributing to the model's predictions.
+
+The visualization includes:
+
+- Original input image
+- Grad-CAM heatmap
+- Heatmap overlay on the original image
+
+This provides an interpretable view of the model's attention during classification.
+
+## Repository Structure
+
+```text
+plant-disease-classification-cnn/
+│
+├── README.md
+├── Plant_Disease_Classification_Using_CNN_Architectures.ipynb
+├── results/
+└── reports/
+```
+
+## How to Run
+
+1. Clone this repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/plant-disease-classification-cnn.git
+```
+
+2. Open the notebook in Kaggle or Jupyter Notebook.
+
+3. Add the PlantVillage dataset to your Kaggle Notebook.
+
+4. Ensure that the dataset path matches your environment.
+
+5. Run the notebook cells sequentially.
+
+**Recommended environment:** Kaggle Notebook with GPU acceleration (NVIDIA Tesla T4 or equivalent).
+
+## Limitations
+
+- The experiment uses a selected subset of the PlantVillage dataset.
+- Images primarily come from controlled dataset conditions.
+- Performance on real-world field images may differ.
+- Different fine-tuning strategies were used across architectures.
+- Inference timings depend on the hardware and batch size.
+
+## Future Improvements
+
+- Evaluate models on real-world plant leaf images.
+- Experiment with additional CNN architectures.
+- Optimize models for mobile and edge deployment.
+- Improve generalization through additional data augmentation.
+- Explore more explainability techniques.
+
+## Author
+
+**M.Talha Ramzan**
+
+BS Artificial Intelligence
+
+Deep Learning / Computer Vision Project
+
+## License
+
+This project is intended for educational and research purposes.
