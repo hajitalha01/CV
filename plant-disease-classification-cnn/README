@@ -1,5 +1,5 @@
 # Plant Disease Classification Using CNN Architectures
-
+ 
 A Deep Learning project that implements, fine-tunes, and compares five pretrained Convolutional Neural Network (CNN) architectures for automated plant disease classification using the PlantVillage dataset.
 
 ## Project Overview
