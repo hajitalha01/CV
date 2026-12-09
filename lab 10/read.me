@@ -1,1 +1,93 @@
-lab 10
+# Lab 10 – RNN and LSTM: Comparative Sequence Classification
+
+Sentiment classification on the IMDB movie-review dataset, comparing **SimpleRNN** and **LSTM** models built with TensorFlow/Keras.
+
+**Notebook:** `Lab10_RNN_LSTM.ipynb`
+
+---
+
+## Objectives
+
+- Explain sequence data and recurrent connections.
+- Perform a forward-pass calculation for a simple RNN.
+- Explain the vanishing-gradient limitation of a basic RNN.
+- Calculate a simplified LSTM cell-state and hidden-state update.
+- Implement SimpleRNN and LSTM models in TensorFlow/Keras.
+- Compare models using accuracy, loss, precision, recall and F1-score.
+
+## Dataset
+
+- **IMDB Movie Reviews** (built into Keras): 25,000 training and 25,000 test reviews.
+- Reviews are stored as integer word indices; the task is binary sentiment classification (0 = negative, 1 = positive).
+- Preprocessing: vocabulary limited to 10,000 words, reviews padded/truncated to a fixed length (`MAX_LEN`).
+- This is a benchmark dataset, not field-collected data, so results may not generalise to other review sources.
+
+## Requirements
+
+- Python 3.9+
+- `tensorflow`, `numpy`, `pandas`, `matplotlib`, `scikit-learn`
+
+```bash
+pip install tensorflow matplotlib scikit-learn pandas
+```
+
+A GPU is helpful but not required. Google Colab works out of the box.
+
+## How to Run
+
+1. Open `Lab10_RNN_LSTM.ipynb` in Jupyter Notebook or Google Colab.
+2. Run all cells from top to bottom (**Runtime → Run all** in Colab).
+3. To test quickly, lower `EPOCHS` in the "Import libraries" cell (default is 5).
+4. After the run, fill in the conclusion section (Task 7) with your own results.
+
+> Training 11 models takes a while on CPU. Use a GPU runtime in Colab to speed it up.
+
+## Notebook Structure
+
+| Part | Content |
+|---|---|
+| **A – Hand calculations** | Simple RNN and simplified LSTM worked examples in NumPy; vanishing-gradient illustration |
+| **B – Implementation** | Steps 1–8: load data, pad, build/train SimpleRNN and LSTM, plots, classification report, sample prediction |
+| **C – Lab tasks** | Tasks 2–7 (see below) |
+| **Optional extension** | Template for another public sequence dataset |
+
+## Lab Tasks Covered
+
+| Task | Description | Output |
+|---|---|---|
+| 1 | Baseline SimpleRNN and LSTM | Accuracy, loss, accuracy curves |
+| 2 | `MAX_LEN` = 100, 200, 300 | Table + plots of accuracy and training time |
+| 3 | Hidden units = 32, 64, 128 | Table of parameters, time and accuracy |
+| 4 | Two-layer LSTM (`return_sequences=True` in layer 1) | Model summary and results |
+| 5 | Comparison table | Loss, accuracy, precision, recall, F1, training time (`lab10_comparison_table.csv`) |
+| 6 | Training/validation loss and accuracy plots | Curves + train-vs-validation gap table for over/underfitting |
+| 7 | Conclusion | Template to complete with your observations |
+
+## Model Architecture
+
+| Layer | Output shape | Purpose |
+|---|---|---|
+| Embedding | (batch, MAX_LEN, 64) | Converts token IDs to 64-dimensional vectors |
+| SimpleRNN(units) / LSTM(units) | (batch, units) | Reads the sequence, returns the final hidden state |
+| Dropout(0.3) | (batch, units) | Regularisation |
+| Dense(1, sigmoid) | (batch, 1) | Positive-sentiment probability |
+
+All models share the same embedding size, dropout, optimizer (Adam), loss (binary cross-entropy), batch size (64) and epochs (5) for a fair comparison. Random seed is fixed to 42.
+
+## Notes
+
+- The dataset is already tokenized. Raw text must be converted with the matching IMDB word index before being passed to the model.
+- `padding="post"` places padding at the end of each review, which can hurt SimpleRNN because its final state is computed after the padding tokens. Try `padding="pre"` as an extra experiment.
+- Exact scores depend on software version, hardware and randomness; each configuration is run once, so variance is not measured.
+
+## Outputs
+
+- `Lab10_RNN_LSTM.ipynb` – the complete notebook
+- `lab10_comparison_table.csv` – generated after running the notebook
+
+## References
+
+- Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. *Neural Computation, 9*(8), 1735–1780.
+- Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. Chapter 10.
+- TensorFlow Keras API: https://www.tensorflow.org/api_docs/python/tf/keras
+- Keras IMDB dataset: https://keras.io/api/datasets/imdb/
